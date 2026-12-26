@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="bn" data-mode="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="যাকাতের হিসাব, সহজ ও সুন্দরভাবে। A bilingual zakat calculator for Bangladesh." />
+    <meta name="theme-color" content="#cfe7ea" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>Zakat Calculator</title>
+    <script>
+      // Set theme and language before first paint so nothing flashes.
+      ;(function () {
+        var s = {}
+        try {
+          s = JSON.parse(localStorage.getItem('zakat-settings') || '{}').state || {}
+        } catch (e) {}
+        var dark = s.mode ? s.mode === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches
+        var root = document.documentElement
+        root.dataset.mode = dark ? 'dark' : 'light'
+        root.lang = s.lang === 'en' ? 'en' : 'bn'
+      })()
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

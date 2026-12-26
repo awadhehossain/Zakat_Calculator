@@ -40,7 +40,7 @@ Pick what you own, and watch it appear behind a friendly 3D character: gold, sil
 The app then works out your zakat, shows where you can give it, and marks the moment when you do.
 
 > [!NOTE]
-> This project is at the start of development. The features below are the plan, and the roadmap shows what is done.
+> This project is in active development. The features below are the plan, and the roadmap shows what is done.
 
 ## ✨ Planned features
 
@@ -96,7 +96,7 @@ Zakat = 2.5% × (zakatable wealth − deductible debts)      if the result reach
 
 ## 🗺️ Roadmap
 
-- [ ] **Phase 1:** project setup, themes, languages, layout
+- [x] **Phase 1:** project setup, themes, languages, layout
 - [ ] **Phase 2:** zakat logic with tests, full calculator
 - [ ] **Phase 3:** 3D stage, character and wealth pile
 - [ ] **Phase 4:** result page, giving page, giving moment
@@ -105,12 +105,23 @@ Zakat = 2.5% × (zakatable wealth − deductible debts)      if the result reach
 
 ## 🚀 Getting started
 
-Setup steps will be added here when Phase 1 is ready. For now, you can clone the repository:
+You need [Node.js](https://nodejs.org) 22.12 or newer.
 
 ```bash
 git clone https://github.com/awadhehossain/Zakat_Calculator.git
 cd Zakat_Calculator
+npm install
+npm run dev
 ```
+
+| Command | What it does |
+|---|---|
+| `npm run dev` | Starts the app at `http://localhost:5173` |
+| `npm test` | Runs the tests |
+| `npm run build` | Checks types and builds into `dist/` |
+| `npm run preview` | Serves the built app |
+
+No environment variables are needed yet. From Phase 5, copy `.env.example` to `.env.local` and add your Firebase web config.
 
 ## 🔒 Privacy
 
