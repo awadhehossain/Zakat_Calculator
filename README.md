@@ -1,0 +1,141 @@
+<div align="center">
+
+# 🌙 Zakat Calculator
+
+### যাকাতের হিসাব, সহজ ও সুন্দরভাবে
+
+A bilingual, Islamic-themed 3D web app that helps Muslims in Bangladesh<br>
+work out their zakat, give it, and keep track of it every year.
+
+![Status](https://img.shields.io/badge/status-in%20development-d4a017?style=for-the-badge)
+![Language](https://img.shields.io/badge/language-বাংলা%20%7C%20English-0f766e?style=for-the-badge)
+
+![React](https://img.shields.io/badge/React-20232a?logo=react&logoColor=61dafb)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178c6?logo=typescript&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-646cff?logo=vite&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-0ea5e9?logo=tailwindcss&logoColor=white)
+![Three.js](https://img.shields.io/badge/Three.js-000000?logo=threedotjs&logoColor=white)
+![Firebase](https://img.shields.io/badge/Firebase-dd2c00?logo=firebase&logoColor=white)
+![Vercel](https://img.shields.io/badge/Vercel-000000?logo=vercel&logoColor=white)
+
+</div>
+
+---
+
+<div align="center">
+
+وَمَا أَنفَقْتُم مِّن شَيْءٍ فَهُوَ يُخْلِفُهُ ۖ وَهُوَ خَيْرُ الرَّازِقِينَ
+
+**"তোমরা যা কিছু (আল্লাহর পথে) ব্যয় করো, তিনি তার বিনিময় দান করেন। তিনিই সর্বোত্তম রিজিকদাতা।"**
+
+<sub>From [Surah Saba 34:39](https://quran.com/34/39)</sub>
+
+</div>
+
+---
+
+## 💡 The idea
+
+Pick what you own, and watch it appear behind a friendly 3D character: gold, silver, cash, savings, business goods.
+The app then works out your zakat, shows where you can give it, and marks the moment when you do.
+
+> [!NOTE]
+> This project is at the start of development. The features below are the plan, and the roadmap shows what is done.
+
+## ✨ Planned features
+
+| | Feature | What it does |
+|---|---|---|
+| 🧮 | **Zakat calculator** | Gold, silver, cash, bank savings, shares, business stock, debts and more |
+| 🧔 | **3D wealth scene** | Each asset you add drops in behind the character |
+| 🌱 | **Giving moment** | Your zakat leaves the pile, followed by a symbolic scene of barakah |
+| 🤝 | **Trusted links** | Opens the official donation pages of known foundations |
+| 📈 | **Yearly tracking** | Save calculations and payments with Google sign-in |
+| 🌐 | **Two languages** | Full Bangla and English versions |
+| 🌗 | **Two themes** | Moonlit night and Fajr morning, with smooth transitions |
+
+The app will **not** collect or hold anyone's money. Donations happen on each foundation's own website.
+
+## 📐 How zakat is calculated
+
+```text
+Zakat = 2.5% × (zakatable wealth − deductible debts)      if the result reaches the nisab
+```
+
+| Rule | Value |
+|---|---|
+| Gold nisab, when only gold is owned | 7.5 bhori (87.48 g) |
+| Silver nisab, also used for cash and mixed wealth | 52.5 bhori (612.36 g) |
+| Rate | 2.5% per lunar year |
+| School followed by default | Hanafi |
+
+<details>
+<summary><b>What counts and what does not</b></summary>
+
+<br>
+
+| Counts | Does not count |
+|---|---|
+| Gold, silver and jewellery | Your own home and car |
+| Cash and mobile wallets | Clothes, furniture, phone, laptop |
+| Bank balance, DPS, FDR (your own deposits) | Factory buildings and machinery |
+| Trading shares and business stock | A building you rent out (saved rent counts) |
+| Property bought to resell | Interest, which is given away in full instead |
+
+</details>
+
+## 🛠️ Tech stack
+
+| Part | Tool |
+|---|---|
+| Interface | React, TypeScript, Vite, Tailwind CSS |
+| 3D and motion | Three.js (React Three Fiber), Framer Motion |
+| Sign-in and data | Firebase Authentication, Cloud Firestore |
+| Tests | Vitest |
+| Hosting | Vercel |
+
+## 🗺️ Roadmap
+
+- [ ] **Phase 1:** project setup, themes, languages, layout
+- [ ] **Phase 2:** zakat logic with tests, full calculator
+- [ ] **Phase 3:** 3D stage, character and wealth pile
+- [ ] **Phase 4:** result page, giving page, giving moment
+- [ ] **Phase 5:** Google sign-in, dashboard, security rules
+- [ ] **Phase 6:** speed, accessibility, mobile polish, launch
+
+## 🚀 Getting started
+
+Setup steps will be added here when Phase 1 is ready. For now, you can clone the repository:
+
+```bash
+git clone https://github.com/awadhehossain/Zakat_Calculator.git
+cd Zakat_Calculator
+```
+
+## 🔒 Privacy
+
+- The calculator will work without an account.
+- Nothing is saved unless the user signs in and chooses to save it.
+- Each user will be able to read, change and delete only their own data.
+
+## 📚 Sources
+
+- [Islamic Foundation, Dhaka](https://islamicfoundation.dhaka.gov.bd/pages/static-pages/6995aa6b35ce18e1c07923b5): nisab, zakatable assets, debts and recipients
+- [Monthly Alkawsar, 2024](https://www.alkawsar.com/bn/article/3570/) and [2014](https://www.alkawsar.com/bn/article/1142/): Hanafi rulings in Bangla
+- [International Islamic Fiqh Academy](https://iifa-aifi.org/en/32294.html): zakat on shares
+- [Sunan Abi Dawud 1573](https://sunnah.com/abudawud:1573): nisab and rate for gold and silver
+
+> [!IMPORTANT]
+> This app is a helper, not a fatwa. Scholars differ on some points, such as worn jewellery and long-term loans.
+> Please confirm your own case with a qualified scholar.
+
+## 👤 Author
+
+**Md. Awadhe Hossain**<br>
+CSE student, United International University<br>
+[GitHub @awadhehossain](https://github.com/awadhehossain)
+
+<div align="center">
+<br>
+<sub>If this project helps you, please keep us in your dua. 🤲</sub>
+</div>
