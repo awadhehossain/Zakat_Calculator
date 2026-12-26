@@ -7,7 +7,7 @@
 A bilingual, Islamic-themed 3D web app that helps Muslims in Bangladesh<br>
 work out their zakat, give it, and keep track of it every year.
 
-![Status](https://img.shields.io/badge/status-ready%20to%20launch-0e6a54?style=for-the-badge)
+[![Live site](https://img.shields.io/badge/live%20site-open%20the%20app-0e6a54?style=for-the-badge)](https://zakat-calculator-olive.vercel.app)
 ![Language](https://img.shields.io/badge/language-বাংলা%20%7C%20English-0f766e?style=for-the-badge)
 
 ![React](https://img.shields.io/badge/React-20232a?logo=react&logoColor=61dafb)
