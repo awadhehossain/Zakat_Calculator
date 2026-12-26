@@ -2,7 +2,7 @@ import { Pause, Play, RefreshCw } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { VERSES } from '../../content/verses'
-import { formatNumber } from '../../i18n'
+import { formatNumber } from '../../lib/number'
 import { useSettings } from '../../store/settings'
 
 const KEY = 'zakat-last-verse'

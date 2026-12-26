@@ -50,6 +50,7 @@ The app then works out your zakat, shows where you can give it, and marks the mo
 | 🧔 | **3D wealth scene** | Each asset you add drops in behind the character |
 | 🌱 | **Giving moment** | Your zakat leaves the pile, followed by a symbolic scene of barakah |
 | 🤝 | **Trusted links** | Opens the official donation pages of known foundations |
+| 📄 | **Full zakat report** | Download the whole calculation as a PDF, in Bangla or English |
 | 📈 | **Yearly tracking** | Save calculations and payments with Google sign-in |
 | 📖 | **Quran verses** | Verses on giving that change by themselves, with their meaning |
 | 🌐 | **Two languages** | Full Bangla and English versions |
@@ -67,8 +68,11 @@ Zakat = 2.5% × (zakatable wealth − deductible debts)      if the result reach
 |---|---|
 | Gold nisab, when only gold is owned | 7.5 bhori (87.48 g) |
 | Silver nisab, also used for cash and mixed wealth | 52.5 bhori (612.36 g) |
-| Rate | 2.5% per lunar year |
+| Rate | 2.5% per lunar year, or 2.577% if a solar year is followed |
+| Value of gold and silver | weight × market price of that carat × 83%, the part a jeweller pays back |
 | School followed by default | Hanafi |
+
+The rules live in [`src/lib/zakat.ts`](src/lib/zakat.ts) with tests beside them. Default prices and their dates are in [`src/config/prices.ts`](src/config/prices.ts), and users can change every price in the app.
 
 <details>
 <summary><b>What counts and what does not</b></summary>
@@ -98,10 +102,10 @@ Zakat = 2.5% × (zakatable wealth − deductible debts)      if the result reach
 ## 🗺️ Roadmap
 
 - [x] **Phase 1:** project setup, themes, languages, layout
-- [ ] **Phase 2:** zakat logic with tests, full calculator
+- [x] **Phase 2:** zakat logic with tests, full calculator
 - [ ] **Phase 3:** 3D stage, character and wealth pile
-- [ ] **Phase 4:** result page, giving page, giving moment
-- [ ] **Phase 5:** Google sign-in, dashboard, security rules
+- [ ] **Phase 4:** result page, downloadable zakat report, giving page, giving moment
+- [ ] **Phase 5:** Google sign-in, dashboard, payments in the report, security rules
 - [ ] **Phase 6:** speed, accessibility, mobile polish, launch
 
 ## 🚀 Getting started
@@ -134,6 +138,8 @@ No environment variables are needed yet. From Phase 5, copy `.env.example` to `.
 
 - [Islamic Foundation, Dhaka](https://islamicfoundation.dhaka.gov.bd/pages/static-pages/6995aa6b35ce18e1c07923b5): nisab, zakatable assets, debts and recipients
 - [Monthly Alkawsar, 2024](https://www.alkawsar.com/bn/article/3570/) and [2014](https://www.alkawsar.com/bn/article/1142/): Hanafi rulings in Bangla
+- [As-Sunnah Foundation zakat calculator](https://assunnahfoundation.org/zakat-calculator): silver nisab price, 83% resale value, instalments of one year
+- BAJUS price list, 24 December 2026: default gold and silver prices
 - [International Islamic Fiqh Academy](https://iifa-aifi.org/en/32294.html): zakat on shares
 - [The Noble Qur'an Encyclopedia](https://quranenc.com): Arabic text of the verses, through [quran-json](https://github.com/risan/quran-json) (CC BY-SA 4.0). The short meanings are written in plain language for this app
 - [Sunan Abi Dawud 1573](https://sunnah.com/abudawud:1573): nisab and rate for gold and silver

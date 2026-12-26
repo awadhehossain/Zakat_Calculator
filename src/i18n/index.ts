@@ -12,8 +12,4 @@ i18n.use(initReactI18next).init({
   initAsync: false,
 })
 
-/** Writes a number in the digits of the current language, with Indian grouping. */
-export const formatNumber = (value: number, lang: string) =>
-  new Intl.NumberFormat(lang === 'bn' ? 'bn-BD' : 'en-IN').format(value)
-
 export default i18n

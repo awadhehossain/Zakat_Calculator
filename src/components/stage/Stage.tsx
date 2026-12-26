@@ -29,7 +29,9 @@ export function Stage() {
   const picked = useFlow((s) => s.picked)
 
   return (
-    <section className="mx-auto w-full max-w-[250px] self-end pt-9 sm:max-w-[320px] lg:pt-0 lg:sticky lg:bottom-4 lg:max-w-[600px]">
+    <section className="relative mx-auto w-full max-w-[250px] self-end pt-9 sm:max-w-[320px] lg:pt-0 lg:sticky lg:bottom-4 lg:max-w-[600px]">
+      {/* On a phone the panel can be many screens long, so the floor carries on beneath it. */}
+      <div aria-hidden className="absolute left-1/2 top-[calc(100%+20rem)] h-[600rem] w-screen -translate-x-1/2 bg-ground lg:hidden" />
       {/* Separate layers: only the moving ones are redrawn, never the detailed scene. */}
       <div role="img" aria-label={t('stage.label')} className="relative aspect-[600/474]">
         <Scenery mode={mode} />

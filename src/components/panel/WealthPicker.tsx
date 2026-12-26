@@ -1,7 +1,7 @@
 import { Check } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
-import { formatNumber } from '../../i18n'
 import { CATEGORY_IDS } from '../../lib/categories'
+import { formatNumber } from '../../lib/number'
 import { useFlow } from '../../store/flow'
 import { ItemArt } from '../stage/ItemArt'
 
@@ -53,7 +53,10 @@ export function WealthPicker() {
         <p className="pb-4 pt-2 text-[15px] text-muted">{t('wealth.interest')}</p>
       </details>
 
-      <button type="button" className="btn btn-quiet mt-5" onClick={() => goTo('eligibility')}>{t('common.back')}</button>
+      <div className="mt-6 flex justify-between gap-3">
+        <button type="button" className="btn btn-quiet" onClick={() => goTo('eligibility')}>{t('common.back')}</button>
+        <button type="button" className="btn btn-main" disabled={picked.length === 0} onClick={() => goTo('amounts')}>{t('common.next')}</button>
+      </div>
     </>
   )
 }

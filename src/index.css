@@ -64,6 +64,9 @@
   button:disabled { cursor: not-allowed; }
   :focus-visible { outline: 3px solid var(--brass); outline-offset: 3px; }
   h1:focus, h2:focus { outline: none; }
+  /* Keeps a focused control clear of the total bar at the bottom of the panel */
+  #panel :is(a, input, select, summary, button) { scroll-margin-block: 1rem 12rem; }
+  #panel .sticky button { scroll-margin-block: 0; }
 }
 
 @layer components {
@@ -82,6 +85,11 @@
     @apply mr-1 size-2.5 shrink-0 -translate-y-0.5 rotate-45 border-b-2 border-r-2 border-current transition-transform duration-200;
   }
   details[open] > summary::after { @apply translate-y-0.5 -rotate-135; }
+  .field {
+    @apply flex min-h-12 w-full min-w-0 items-center rounded-xl border border-line bg-card text-ink transition-colors focus-within:border-brass;
+  }
+  .field:has(input:focus-visible) { outline: 3px solid var(--brass); outline-offset: 1px; }
+  .field > input { min-height: 2.875rem; }
   .chip {
     @apply inline-flex min-h-11 items-center justify-center rounded-full border border-line bg-card text-ink transition hover:bg-well;
   }

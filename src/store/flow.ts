@@ -1,8 +1,8 @@
 import { create } from 'zustand'
 import type { CategoryId } from '../lib/categories'
 
-export type Step = 'welcome' | 'eligibility' | 'wealth'
-export const STEPS: Step[] = ['welcome', 'eligibility', 'wealth']
+export type Step = 'welcome' | 'eligibility' | 'wealth' | 'amounts' | 'debts' | 'result'
+export const STEPS: Step[] = ['welcome', 'eligibility', 'wealth', 'amounts', 'debts', 'result']
 
 export type Question = 'adult' | 'owner' | 'year'
 export const QUESTIONS: Question[] = ['adult', 'owner', 'year']
@@ -15,6 +15,7 @@ interface Flow {
   answer: (question: Question, value: boolean) => void
   toggle: (id: CategoryId) => void
   clearPicked: () => void
+  reset: () => void
 }
 
 export const useFlow = create<Flow>()((set) => ({
@@ -28,4 +29,5 @@ export const useFlow = create<Flow>()((set) => ({
       picked: s.picked.includes(id) ? s.picked.filter((p) => p !== id) : [...s.picked, id],
     })),
   clearPicked: () => set({ picked: [] }),
+  reset: () => set({ step: 'welcome', answers: {}, picked: [] }),
 }))
