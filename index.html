@@ -3,23 +3,17 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="যাকাতের হিসাব, সহজ ও সুন্দরভাবে। A bilingual zakat calculator for Bangladesh." />
+    <meta name="description" content="সোনা, রুপা, নগদ টাকা, ব্যবসা ও দেনা ধরে যাকাতের হিসাব করুন। A free bilingual zakat calculator for Bangladesh, by the rules of the Hanafi school." />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="যাকাত ক্যালকুলেটর | Zakat Calculator" />
+    <meta property="og:description" content="যাকাত দিয়ে সম্পদ পবিত্র করুন। Work out your zakat in Bangla or English." />
+    <meta property="og:image" content="/og.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="apple-touch-icon" href="/icon-180.png" />
     <meta name="theme-color" content="#7dbfdc" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <title>Zakat Calculator</title>
-    <script>
-      // Set theme and language before first paint so nothing flashes.
-      ;(function () {
-        var s = {}
-        try {
-          s = JSON.parse(localStorage.getItem('zakat-settings') || '{}').state || {}
-        } catch (e) {}
-        var dark = s.mode ? s.mode === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches
-        var root = document.documentElement
-        root.dataset.mode = dark ? 'dark' : 'light'
-        root.lang = s.lang === 'en' ? 'en' : 'bn'
-      })()
-    </script>
+    <title>যাকাত ক্যালকুলেটর</title>
+    <script src="/boot.js"></script>
   </head>
   <body>
     <div id="root"></div>

@@ -1,11 +1,17 @@
 import { motion } from 'framer-motion'
-import { useEffect, useState, type ReactNode } from 'react'
+import type { ReactNode } from 'react'
+import { HandHeart } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { formatNumber, formatTaka } from '../../lib/number'
 import type { ZakatResult } from '../../lib/zakat'
-import { useCalculation, useResult } from '../../store/calculation'
+import { useCalculation, useResult, useResultState } from '../../store/calculation'
 import { useFlow } from '../../store/flow'
+import { useGiving } from '../../store/giving'
+import { ConfirmButton } from './ConfirmButton'
+import { CountUp } from './CountUp'
+import { ReportCard } from './ReportCard'
 import { Rules } from './Rules'
+import { SaveCard } from './SaveCard'
 
 function Row({ name, value, strong }: { name: ReactNode; value: string; strong?: boolean }) {
   return (
@@ -71,26 +77,11 @@ function Breakdown({ result }: { result: ZakatResult }) {
   )
 }
 
-function StartAgain() {
-  const { t } = useTranslation()
-  const [sure, setSure] = useState(false)
-  useEffect(() => {
-    if (!sure) return
-    const timer = setTimeout(() => setSure(false), 4000)
-    return () => clearTimeout(timer)
-  }, [sure])
-  const press = () => {
-    if (!sure) return setSure(true)
-    useCalculation.getState().reset()
-    useFlow.getState().reset()
-  }
-  return <button type="button" aria-live="polite" className={`btn ${sure ? 'btn-main' : 'btn-quiet'}`} onClick={press}>{t(sure ? 'result.sure' : 'result.again')}</button>
-}
-
 export function Result() {
   const { t, i18n } = useTranslation()
-  const { answers, goTo } = useFlow()
+  const goTo = useFlow((s) => s.goTo)
   const result = useResult()
+  const kind = useResultState(result)
   const lang = i18n.language
   const taka = (n: number) => formatTaka(n, lang)
 
@@ -105,7 +96,6 @@ export function Result() {
   }
 
   const { met, basis, have, need } = result.nisab
-  const kind = !met ? 'below' : answers.adult === false ? 'exempt' : answers.year === false ? 'notYet' : 'due'
   const body = {
     due: t('result.dueBody', { net: taka(result.net), rate: formatNumber(result.rate * 100, lang, 3) }),
     notYet: t('result.notYetBody'),
@@ -120,18 +110,31 @@ export function Result() {
     <>
       <h2 tabIndex={-1} className={kind === 'due' ? 'text-xl font-bold text-muted' : 'text-3xl font-extrabold leading-tight'}>{t(`result.${kind}`)}</h2>
       {(kind === 'due' || kind === 'notYet') && (
-        <p className="mt-1 text-5xl font-extrabold leading-tight wrap-anywhere tabular-nums text-brass sm:text-6xl">{taka(result.zakat)}</p>
+        <p className="mt-1 text-5xl font-extrabold leading-tight wrap-anywhere text-brass sm:text-6xl"><CountUp value={result.zakat} /></p>
       )}
       <p className="mt-2 text-muted">{body}</p>
       {result.metalOnly && !met && <p className="mt-3 rounded-2xl bg-accent-soft p-4 text-[15px]">{t('result.metalOnly')}</p>}
 
+      {(kind === 'due' || kind === 'notYet') && (
+        <button type="button" className="btn btn-main mt-4 min-h-13 w-full text-lg sm:w-auto sm:px-10" onClick={() => goTo('give')}>
+          <HandHeart aria-hidden className="size-5" />
+          {t('result.give')}
+        </button>
+      )}
+
       <NisabMeter result={result} />
       <Breakdown result={result} />
       <Rules />
+      <ReportCard />
+      <SaveCard />
 
       <div className="mt-6 flex flex-wrap justify-between gap-3">
         <button type="button" className="btn btn-quiet" onClick={() => goTo('debts')}>{t('common.back')}</button>
-        <StartAgain />
+        <ConfirmButton label={t('result.again')} sure={t('result.sure')} onConfirm={() => {
+          useCalculation.getState().reset()
+          useGiving.getState().reset()
+          useFlow.getState().reset()
+        }} />
       </div>
     </>
   )

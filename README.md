@@ -7,7 +7,7 @@
 A bilingual, Islamic-themed 3D web app that helps Muslims in Bangladesh<br>
 work out their zakat, give it, and keep track of it every year.
 
-![Status](https://img.shields.io/badge/status-in%20development-d4a017?style=for-the-badge)
+![Status](https://img.shields.io/badge/status-ready%20to%20launch-0e6a54?style=for-the-badge)
 ![Language](https://img.shields.io/badge/language-বাংলা%20%7C%20English-0f766e?style=for-the-badge)
 
 ![React](https://img.shields.io/badge/React-20232a?logo=react&logoColor=61dafb)
@@ -39,10 +39,7 @@ work out their zakat, give it, and keep track of it every year.
 Pick what you own, and watch it appear behind a friendly 3D character: gold, silver, cash, savings, business goods.
 The app then works out your zakat, shows where you can give it, and marks the moment when you do.
 
-> [!NOTE]
-> This project is in active development. The features below are the plan, and the roadmap shows what is done.
-
-## ✨ Planned features
+## ✨ Features
 
 | | Feature | What it does |
 |---|---|---|
@@ -103,10 +100,12 @@ The rules live in [`src/lib/zakat.ts`](src/lib/zakat.ts) with tests beside them.
 
 - [x] **Phase 1:** project setup, themes, languages, layout
 - [x] **Phase 2:** zakat logic with tests, full calculator
-- [ ] **Phase 3:** 3D stage, character and wealth pile
-- [ ] **Phase 4:** result page, downloadable zakat report, giving page, giving moment
-- [ ] **Phase 5:** Google sign-in, dashboard, payments in the report, security rules
-- [ ] **Phase 6:** speed, accessibility, mobile polish, launch
+- [x] **Phase 3:** 3D stage, character and wealth pile
+- [x] **Phase 4:** result page, downloadable zakat report, giving page, giving moment
+- [x] **Phase 5:** Google sign-in, dashboard, payments in the report, security rules
+- [x] **Phase 6:** speed, accessibility, mobile polish, launch guide
+- [ ] Review by a qualified mufti
+- [ ] Launch
 
 ## 🚀 Getting started
 
@@ -123,16 +122,24 @@ npm run dev
 |---|---|
 | `npm run dev` | Starts the app at `http://localhost:5173` |
 | `npm test` | Runs the tests |
+| `npm run test:rules` | Tests the Firestore security rules (needs Java 21) |
 | `npm run build` | Checks types and builds into `dist/` |
 | `npm run preview` | Serves the built app |
 
-No environment variables are needed yet. From Phase 5, copy `.env.example` to `.env.local` and add your Firebase web config.
+### Using your own 3D character
+
+The man on the rug is drawn in code. To use a model instead, put it at `public/models/character.glb` and restart `npm run dev`.
+It is scaled and centred by itself, and clips whose names contain `idle` and `wave` are played. Export it without Draco compression.
+
+The calculator needs no setup. For Google sign-in, saved records and going live, follow **[docs/DEPLOY.md](docs/DEPLOY.md)**.
 
 ## 🔒 Privacy
 
-- The calculator will work without an account.
+- The calculator works without an account, and its figures stay in the open page only.
+- Reports are made on the user's own device.
 - Nothing is saved unless the user signs in and chooses to save it.
-- Each user will be able to read, change and delete only their own data.
+- Each user can read, change, download and delete only their own data ([`firestore.rules`](firestore.rules)).
+- There is no analytics.
 
 ## 📚 Sources
 
@@ -142,6 +149,7 @@ No environment variables are needed yet. From Phase 5, copy `.env.example` to `.
 - BAJUS price list, 24 December 2026: default gold and silver prices
 - [International Islamic Fiqh Academy](https://iifa-aifi.org/en/32294.html): zakat on shares
 - [The Noble Qur'an Encyclopedia](https://quranenc.com): Arabic text of the verses, through [quran-json](https://github.com/risan/quran-json) (CC BY-SA 4.0). The short meanings are written in plain language for this app
+- [Surah Saba 34:39](https://quran.com/34/39) and [At-Tawbah 9:60](https://quran.com/9/60)
 - [Sunan Abi Dawud 1573](https://sunnah.com/abudawud:1573): nisab and rate for gold and silver
 
 > [!IMPORTANT]

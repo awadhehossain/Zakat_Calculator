@@ -4,7 +4,7 @@ import { useSettings, type Lang } from '../../store/settings'
 
 const OPTIONS: { id: Lang; label: string; full: string }[] = [
   { id: 'bn', label: 'বাং', full: 'বাংলা' },
-  { id: 'en', label: 'EN', full: 'English' },
+  { id: 'en', label: 'EN', full: 'EN, English' },
 ]
 
 export function LanguageToggle() {

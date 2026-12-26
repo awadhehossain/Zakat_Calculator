@@ -19,6 +19,7 @@
   --on-accent: #ffffff;
   --accent-soft: #dcefe6;
   --brass: #8a5f12;
+  --warn: #a5331f;
 }
 
 /* Moonlit night */
@@ -38,6 +39,7 @@
   --on-accent: #1d1a10;
   --accent-soft: #2b3560;
   --brass: #f0c26a;
+  --warn: #ffa48f;
 }
 
 @theme inline {
@@ -54,6 +56,7 @@
   --color-on-accent: var(--on-accent);
   --color-accent-soft: var(--accent-soft);
   --color-brass: var(--brass);
+  --color-warn: var(--warn);
 }
 
 @layer base {
@@ -77,6 +80,9 @@
     @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-2xl px-6 font-bold transition duration-200 active:scale-[.97] disabled:opacity-45 disabled:active:scale-100;
   }
   .btn-main { @apply bg-accent text-on-accent enabled:hover:bg-accent-hover; }
+  .btn-small { @apply min-h-11 rounded-xl px-4 text-[15px]; }
+  .btn-ask { @apply border-transparent bg-warn text-card enabled:hover:bg-warn; }
+  .link { @apply underline underline-offset-4 hover:text-ink; }
   .btn-quiet { @apply border border-line text-ink enabled:hover:bg-well; }
   summary { @apply justify-between gap-3; list-style: none; }
   summary::-webkit-details-marker { display: none; }
@@ -148,4 +154,13 @@ html[data-vt='lang']::view-transition-new(root) { animation-duration: 380ms; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* Printing shows only the report pages */
+.print-pages { display: none; }
+@media print {
+  @page { size: A4; margin: 0; }
+  body:has(> .print-pages) > *:not(.print-pages) { display: none !important; }
+  .print-pages { display: block; }
+  .print-pages img { display: block; width: 210mm; height: 296.5mm; break-after: page; }
 }

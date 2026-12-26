@@ -1,4 +1,5 @@
 import { useTranslation } from 'react-i18next'
+import { AccountButton } from './AccountButton'
 import { LanguageToggle } from './LanguageToggle'
 import { ThemeToggle } from './ThemeToggle'
 import { useDocumentSettings } from './useMode'
@@ -13,6 +14,7 @@ export function Header() {
         <span className="text-[15px] font-extrabold leading-tight sm:text-xl">{t('nav.brand')}</span>
       </div>
       <div className="flex shrink-0 items-center gap-2">
+        <AccountButton />
         <LanguageToggle />
         <ThemeToggle />
       </div>
