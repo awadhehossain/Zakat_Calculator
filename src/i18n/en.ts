@@ -6,7 +6,7 @@ export const en = {
     toDark: 'Switch to night theme',
     toLight: 'Switch to morning theme',
   },
-  stage: { label: 'A smiling man in a white panjabi waves in front of a mosque skyline.' },
+  stage: { label: 'A smiling man in a white panjabi waves from a woven rug. Behind him is the Kaaba by day and a lit mosque by night.' },
   progress: { label: 'Step {{current}} of {{total}}' },
   common: { back: 'Back', next: 'Continue', yes: 'Yes', no: 'No' },
   welcome: {
@@ -14,6 +14,9 @@ export const en = {
     right: 'Zakat is not a favour. It is the right of the poor.',
     body: 'Answer a few short questions, choose what you own, and see what is due on it.',
     start: 'Start',
+    another: 'Another verse',
+    pause: 'Stop changing verses',
+    play: 'Change verses automatically',
     noLogin: 'No account needed',
     private: 'Your answers stay on this page',
     bilingual: 'Bangla and English',

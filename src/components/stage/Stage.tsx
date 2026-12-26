@@ -1,25 +1,39 @@
 import { AnimatePresence, motion } from 'framer-motion'
+import { memo } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useFlow } from '../../store/flow'
+import type { Mode } from '../../store/settings'
+import { useMode } from '../layout/useMode'
+import { Makkah } from '../scene/Makkah'
+import { NightMosque } from '../scene/NightMosque'
+import { Rug } from '../scene/Rug'
 import { Character } from './Character'
 import { ItemArt } from './ItemArt'
 
 /** Bottom centre of each place in the pile. Lower places fill first, so nothing floats. */
 const PLACES = [
   [168, 500], [432, 500], [58, 500], [542, 500], [112, 419],
-  [488, 419], [212, 419], [388, 419], [160, 338], [440, 338],
+  [488, 419], [212, 419], [388, 419], [212, 338], [388, 338],
 ] as const
+
+const Scenery = memo(({ mode }: { mode: Mode }) => (
+  <svg aria-hidden viewBox="0 100 600 474" className="absolute inset-0 size-full overflow-visible will-change-transform">
+    {mode === 'dark' ? <NightMosque /> : <Makkah />}
+    <Rug />
+  </svg>
+))
 
 export function Stage() {
   const { t } = useTranslation()
+  const mode = useMode()
   const picked = useFlow((s) => s.picked)
 
   return (
-    <section className="mx-auto w-full max-w-[250px] self-end sm:max-w-[320px] lg:sticky lg:bottom-4 lg:max-w-[600px]">
-      <svg viewBox="0 100 600 450" role="img" aria-label={t('stage.label')} className="block w-full overflow-visible">
-        <ellipse cx="300" cy="508" rx="296" ry="36" fill="var(--rug)" />
-        <ellipse cx="300" cy="508" rx="276" ry="29" fill="none" stroke="var(--rug-line)" strokeWidth="3" />
-        <ellipse cx="300" cy="508" rx="262" ry="24" fill="none" stroke="var(--rug-line)" strokeWidth="2" strokeDasharray="3 13" strokeLinecap="round" />
+    <section className="mx-auto w-full max-w-[250px] self-end pt-9 sm:max-w-[320px] lg:pt-0 lg:sticky lg:bottom-4 lg:max-w-[600px]">
+      {/* Separate layers: only the moving ones are redrawn, never the detailed scene. */}
+      <div role="img" aria-label={t('stage.label')} className="relative aspect-[600/474]">
+        <Scenery mode={mode} />
+        <svg aria-hidden viewBox="0 100 600 474" className="absolute inset-0 size-full overflow-visible">
         <AnimatePresence>
           {picked.map((id, i) => {
             const [x, y] = PLACES[i]!
@@ -36,8 +50,11 @@ export function Stage() {
             )
           })}
         </AnimatePresence>
-        <g transform="translate(300 512)"><Character /></g>
-      </svg>
+        </svg>
+        <svg aria-hidden viewBox="-125 -392 290 412" className="breathe absolute left-[29.170%] top-[4.220%] w-[48.330%] overflow-visible">
+          <Character />
+        </svg>
+      </div>
     </section>
   )
 }

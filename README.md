@@ -51,8 +51,9 @@ The app then works out your zakat, shows where you can give it, and marks the mo
 | 🌱 | **Giving moment** | Your zakat leaves the pile, followed by a symbolic scene of barakah |
 | 🤝 | **Trusted links** | Opens the official donation pages of known foundations |
 | 📈 | **Yearly tracking** | Save calculations and payments with Google sign-in |
+| 📖 | **Quran verses** | Verses on giving that change by themselves, with their meaning |
 | 🌐 | **Two languages** | Full Bangla and English versions |
-| 🌗 | **Two themes** | Moonlit night and Fajr morning, with smooth transitions |
+| 🌗 | **Two themes** | Morning at Al-Masjid al-Haram and a moonlit mosque, with clouds, birds and stars |
 
 The app will **not** collect or hold anyone's money. Donations happen on each foundation's own website.
 
@@ -134,6 +135,7 @@ No environment variables are needed yet. From Phase 5, copy `.env.example` to `.
 - [Islamic Foundation, Dhaka](https://islamicfoundation.dhaka.gov.bd/pages/static-pages/6995aa6b35ce18e1c07923b5): nisab, zakatable assets, debts and recipients
 - [Monthly Alkawsar, 2024](https://www.alkawsar.com/bn/article/3570/) and [2014](https://www.alkawsar.com/bn/article/1142/): Hanafi rulings in Bangla
 - [International Islamic Fiqh Academy](https://iifa-aifi.org/en/32294.html): zakat on shares
+- [The Noble Qur'an Encyclopedia](https://quranenc.com): Arabic text of the verses, through [quran-json](https://github.com/risan/quran-json) (CC BY-SA 4.0). The short meanings are written in plain language for this app
 - [Sunan Abi Dawud 1573](https://sunnah.com/abudawud:1573): nisab and rate for gold and silver
 
 > [!IMPORTANT]

@@ -31,7 +31,7 @@ export function Panel() {
   }, [step])
 
   return (
-    <section id="panel" ref={card} className="rounded-[28px] border border-line bg-card p-5 shadow-[0_24px_60px_-24px_rgb(10_18_48/.45)] sm:p-8">
+    <section id="panel" ref={card} className="relative z-10 rounded-[28px] border border-line bg-card p-5 shadow-[0_24px_60px_-24px_rgb(10_18_48/.45)] sm:p-8">
       <div role="progressbar" aria-valuemin={1} aria-valuemax={STEPS.length} aria-valuenow={at + 1} aria-label={t('progress.label', { current: at + 1, total: STEPS.length })} className="mb-6 flex gap-2">
         {STEPS.map((s, i) => (
           <span key={s} className={`h-1.5 flex-1 rounded-full transition-colors duration-500 ${i <= at ? 'bg-accent' : 'bg-line'}`} />

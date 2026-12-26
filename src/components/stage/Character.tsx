@@ -13,7 +13,7 @@ export function Character() {
       <g fill="#6d4527"><ellipse cx="-27" cy="-4" rx="25" ry="9" /><ellipse cx="27" cy="-4" rx="25" ry="9" /></g>
       <path d="M-42-64h34l-4 58h-28ZM8-64h34l-2 58H12Z" fill={FOLD} />
 
-      <g className="breathe">
+      <g>
         {/* resting arm */}
         <path d="M-58-203Q-92-168-86-118" fill="none" stroke={FOLD} strokeWidth="38" strokeLinecap="round" />
         <path d="M-58-203Q-90-168-84-120" fill="none" stroke={CLOTH} strokeWidth="32" strokeLinecap="round" />

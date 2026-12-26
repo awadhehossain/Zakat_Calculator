@@ -23,6 +23,6 @@ export function useDocumentSettings(title: string) {
     document.title = title
     document
       .querySelector('meta[name="theme-color"]')
-      ?.setAttribute('content', mode === 'dark' ? '#0a1230' : '#a9d3e0')
+      ?.setAttribute('content', mode === 'dark' ? '#070b26' : '#7dbfdc')
   }, [title, mode, lang])
 }
